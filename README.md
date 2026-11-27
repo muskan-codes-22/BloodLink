@@ -26,10 +26,27 @@ BloodLink/
 
 ## Quick Start
 
-### 1. Run the Backend (`http://localhost:8000`)
+### Option A: One-Click Startup (Recommended)
+Simply double-click **`run.bat`** (or execute in PowerShell):
+```powershell
+.\run.ps1
+```
+This automatically:
+1. Activates the Python virtual environment and launches the **FastAPI backend** on `http://localhost:8000`.
+2. Launches the **React + Vite frontend** on `http://localhost:5173`.
+3. Opens the application in your default browser.
+
+To stop both services at once, double-click **`stop.bat`**.
+
+---
+
+### Option B: Manual Startup
+
+#### 1. Run the Backend (`http://localhost:8000`)
 ```powershell
 cd backend
-uvicorn.exe app.main:app --reload --port 8000
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload --port 8000
 ```
 - Interactive Swagger API Docs: `http://localhost:8000/docs`
 - Run automated tests:
@@ -38,7 +55,7 @@ cd backend
 .\.venv\Scripts\pytest.exe -v
 ```
 
-### 2. Run the Frontend (`http://localhost:5173`)
+#### 2. Run the Frontend (`http://localhost:5173`)
 ```powershell
 cd frontend
 npm install
